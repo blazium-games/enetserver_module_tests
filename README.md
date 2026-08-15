@@ -1,12 +1,14 @@
-# Blazium Engine ENet Module Tests
+# Blazium Engine ENet Server Module Tests
 
-This repository contains [GUT (Godot Unit Test)](https://github.com/bitwes/Gut)-based tests
-that comprehensively validate the functionality of the integrated C++ ENet implementation within
+This repository contains Autowork tests that comprehensively validate the
+functionality of the integrated C++ ENet server implementation within
 the [Blazium Engine](https://github.com/blazium-games/blazium).
 
 ## Running the Tests
-To execute the tests in a headless environment, use the following command structure against your local Blazium Editor executable:
+
+To execute the tests in a headless environment, use the following command
+structure against your local Blazium Editor executable:
 
 ```bash
-blazium --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -ginclude_subdirs -gexit
+blazium --headless --path . -s run_tests.gd
 ```
