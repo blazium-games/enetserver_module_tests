@@ -1,14 +1,14 @@
-extends GutTest
+extends AutoworkTest
 
 var port = 8092
 
-func before_all():
+func _before_all():
 	ENetServer.set_authentication_mode(ENetServer.AUTH_PRELOGIN_ONLY)
 	ENetServer.create_server(port, 32, 2)
 	watch_signals(ENetServer)
 	watch_signals(ENetClient)
 
-func after_all():
+func _after_all():
 	ENetClient.disconnect_from_server()
 	if ENetServer.is_server_active():
 		ENetServer.stop_server()

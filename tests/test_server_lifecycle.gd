@@ -1,12 +1,12 @@
-extends GutTest
+extends AutoworkTest
 
 var port = 8080
 
-func before_all():
+func _before_all():
 	# ENetServer is a singleton
 	assert_not_null(ENetServer, "ENetServer singleton should be available")
 
-func after_all():
+func _after_all():
 	if ENetServer.is_server_active():
 		ENetServer.stop_server()
 

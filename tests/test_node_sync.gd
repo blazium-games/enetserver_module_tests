@@ -1,13 +1,13 @@
-extends GutTest
+extends AutoworkTest
 
 var port = 8093
 
-func before_all():
+func _before_all():
 	ENetServer.create_server(port, 32, 2)
 	watch_signals(ENetServer)
 	watch_signals(ENetClient)
 
-func after_all():
+func _after_all():
 	ENetClient.disconnect_from_server()
 	if ENetServer.is_server_active():
 		ENetServer.stop_server()

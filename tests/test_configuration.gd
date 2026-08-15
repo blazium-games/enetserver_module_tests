@@ -1,8 +1,8 @@
-extends GutTest
+extends AutoworkTest
 
 var port = 8090
 
-func after_each():
+func _after_each():
 	if ENetServer.is_server_active():
 		ENetServer.stop_server()
 
