@@ -10,6 +10,8 @@ func _before_all():
 	
 	ENetClient.connect_to_server("127.0.0.1", port)
 	await wait_for_signal(ENetClient.connected_to_server, 5.0)
+	if ENetServer.get_peers().is_empty():
+		await wait_for_signal(ENetServer.peer_connected, 5.0)
 
 func _after_all():
 	ENetClient.disconnect_from_server()
@@ -25,7 +27,8 @@ func test_001_server_broadcast():
 	await wait_for_signal(ENetClient.packet_received, 5.0)
 	var pkt1 = get_signal_parameters(ENetClient, "packet_received")
 	assert_not_null(pkt1, "Client should receive broadcast")
-	if pkt1 != null:
+	assert_gt(pkt1.size(), 0, "Client packet_received should include payload")
+	if pkt1 != null and pkt1.size() > 0:
 		assert_eq(pkt1[0], pkt_data, "Payload matches")
 
 func test_002_client_send_packet():
