@@ -15,14 +15,19 @@ func _after_all():
 func test_001_node_state_sync():
 	var err = ENetClient.connect_to_server("127.0.0.1", port)
 	await wait_for_signal(ENetClient.connected_to_server, 5.0)
-	
+
 	var node = Node2D.new()
 	node.position = Vector2(100, 200)
 	node.name = "TestSyncNode"
 	add_child(node)
-	
-	# Send from Server to Client
+
+	# The client signal can fire before the server poll inserts the peer.
 	var peers = ENetServer.get_peers()
+	var waited := 0.0
+	while peers.size() == 0 and waited < 2.0:
+		await get_tree().create_timer(0.05).timeout
+		waited += 0.05
+		peers = ENetServer.get_peers()
 	assert_gt(peers.size(), 0, "Server has peer")
 	if peers.size() > 0:
 		ENetServer.send_node_state(peers[0].get_peer_id(), node, 0, 0)
