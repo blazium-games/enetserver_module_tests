@@ -11,7 +11,7 @@ func _before_all():
 	ENetClient.connect_to_server("127.0.0.1", port)
 	await wait_for_signal(ENetClient.connected_to_server, 5.0)
 	if ENetServer.get_peers().is_empty():
-		await wait_for_signal(ENetServer.peer_connected, 5.0)
+		await wait_for_signal(ENetServer.peer_authenticated, 5.0)
 
 func _after_all():
 	ENetClient.disconnect_from_server()
